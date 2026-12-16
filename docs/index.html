@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFTrack: Template-Free 3D Point Cloud Tracking</title>
+<meta name="claude:search" content="Project page for TFTrack, a template-free 3D single object tracker for LiDAR point clouds published in IEEE Robotics and Automation Letters. Visitors watch the tracker replayed on a real nuScenes LiDAR sequence, drag a slider to mask a tracker's template, compare speed and accuracy bars, browse qualitative results by class and copy the BibTeX. Warm white page with black panels and burnt orange accents, like a research landing page.">
+<meta name="description" content="TFTrack (IEEE RA-L 2026) tracks a LiDAR target from the current frame alone, guided only by the previous box center and size: no template, about half the FLOPs of its two-frame counterpart, up to ~120 FPS.">
+<meta name="theme-color" content="#FFF8F2">
+<!-- Social preview (LinkedIn, X, Slack). Once the site has its final address, make og:image and og:url absolute URLs. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="TFTrack: A Template-Free Framework for Efficient 3D Point Cloud Tracking">
+<meta property="og:description" content="IEEE RA-L 2026. Single-frame LiDAR tracking guided only by the previous box: no template, ~50% fewer FLOPs, up to ~120 FPS.">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="TFTrack, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#190300"/><g fill="none" stroke="#FB5E0D" stroke-width="2" stroke-linejoin="round"><path d="M16 6.5 24.5 11v10L16 25.5 7.5 21V11z"/><path d="M7.5 11 16 15.5 24.5 11M16 15.5v10"/></g><circle cx="16" cy="15.5" r="2.3" fill="#FFF8F2"/></svg>
+      <span>TFTrack</span>
+    </a>
+    <nav class="links scroll" aria-label="Sections">
+      <a href="#insight">Insight</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#demo">Demo</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn sm" href="https://arxiv.org/abs/2609.07738" target="_blank" rel="noopener">Paper</a>
+      <a class="btn sm dark" data-link="code" href="#cite">Code</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero band">
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <p class="venue"><span class="dot"></span><span class="shiny">IEEE Robotics and Automation Letters · 2026</span></p>
+      <h1>
+        <span class="sr">TFTrack: </span>
+        <span class="wordmark" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">F</span><span style="--i:2">T</span><span style="--i:3">r</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">k</span></span>
+        <span class="ptitle">A Template-Free Framework for Efficient 3D Point Cloud Tracking</span>
+      </h1>
+      <p class="lede">TFTrack follows a LiDAR target from the current frame alone, guided only by the previous box center and size. No template point cloud, no Siamese branch, no cross-frame matching.</p>
+      <ul class="authors">
+        <li>Zhaofeng Hu<sup>1</sup></li>
+        <li>Sifan Zhou<sup>2,3</sup></li>
+        <li>Jiahao Nie<sup>4</sup></li>
+        <li>Ziyu Zhao<sup>5</sup></li>
+        <li>Weizi Li<sup>6</sup></li>
+        <li>Ci-Jyun Liang<sup>1</sup></li>
+      </ul>
+      <p class="affil"><sup>1</sup>Stony Brook University · <sup>2</sup>Beijing University of Technology · <sup>3</sup>Carnegie Mellon University · <sup>4</sup>Hangzhou Dianzi University · <sup>5</sup>Southeast University · <sup>6</sup>University of California, Riverside</p>
+      <div class="cta">
+        <a class="btn dark magnet" href="https://arxiv.org/abs/2609.07738" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          Paper
+        </a>
+        <a class="btn orange magnet" data-link="code" href="#cite">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Code <span class="soon-t" hidden>· soon</span>
+        </a>
+        <a class="btn bib" href="#cite">BibTeX</a>
+      </div>
+    </div>
+
+    <figure class="scene wait" data-lidar data-src="assets/data/demo">
+      <canvas role="img" aria-label="Replay of TFTrack following a car through a real nuScenes LiDAR sequence, with its predicted box and the ground-truth box"></canvas>
+      <div class="hud" aria-hidden="true">
+        <div class="tl">
+          <span class="pill"><i></i>Input: current frame only</span>
+          <span class="pill fr">frame <span data-frame>loading</span></span>
+          <span class="pill iou" data-iou hidden></span>
+        </div>
+        <span class="tag" data-tag="box"><b>B<sub>t</sub></b><span data-dv></span></span>
+        <span class="tag" data-tag="prev">c<sub>t−1</sub> previous center</span>
+      </div>
+      <button class="play" type="button" data-play aria-label="Pause replay" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
+      <figcaption>Real nuScenes val scene-0103 at half speed: <b class="k-pr">TFTrack</b> vs <b class="k-gt">ground truth</b>.<span class="drag"> Drag to orbit.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="stats wrap">
+    <div class="stat"><b><span data-count="121">121</span><small>FPS</small></b><p>TFTrack-Point on a single RTX 3090</p></div>
+    <div class="stat"><b><span>−<span data-count="48">48</span>%</span><small>FLOPs</small></b><p>versus the two-frame version of the same voxel tracker</p></div>
+    <div class="stat"><b><span data-count="10.87" data-dec="2">10.87</span><small>ms</small></b><p>end-to-end latency of TFTrack-Voxel</p></div>
+    <div class="stat"><b>1<small>frame</small></b><p>per step, plus the previous box. Nothing else from the past.</p></div>
+  </div>
+</section>
+
+<!-- ================= INSIGHT ================= -->
+<section id="insight" class="band night">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Key finding</p>
+      <h2>Mask 80% of the template and accuracy barely moves</h2>
+      <p>We zeroed out a growing share of the template points fed to M²Track, a leading motion-centric tracker, on nuScenes Car. Success stays within half a point up to 80% masking; the big drop comes only as the last points disappear.</p>
+    </div>
+
+    <div class="mask">
+      <div class="panel">
+        <div class="clouds">
+          <div class="cloud"><svg id="pc-tmp" viewBox="0 0 240 136" role="img" aria-label="Template point cloud of a car with masked points faded out"></svg><p>Template P<sub>t−1</sub></p></div>
+          <div class="cloud cur"><svg id="pc-cur" viewBox="0 0 240 136" role="img" aria-label="Current frame point cloud of the same car"></svg><p>Current frame P<sub>t</sub></p></div>
+        </div>
+        <div class="ctrl">
+          <label for="mask">Template points masked <output id="mask-out" for="mask">80%</output></label>
+          <input class="range" type="range" id="mask" min="0" max="11" step="1" value="5">
+          <div class="ticks" aria-hidden="true"><span>0%</span><span>100%</span></div>
+        </div>
+        <div class="read" aria-live="polite">
+          <div><span>Success</span><b id="ro-s">56.7</b><em id="ro-ds">−0.5</em></div>
+          <div><span>Precision</span><b class="p" id="ro-p">66.0</b><em id="ro-dp">+0.3</em></div>
+        </div>
+      </div>
+      <div class="panel">
+        <svg class="chart" id="mask-chart" role="img" aria-label="Line chart: M²Track Success and Precision stay flat from 0 to 80 percent template masking and fall sharply only near 100 percent"></svg>
+        <p class="src">M²Track on nuScenes Car, change versus the full template. Values at 50% and 90–99.5% are read from the paper's curve.</p>
+      </div>
+    </div>
+
+    <p class="take">The dense template is mostly redundant. TFTrack keeps the cheap part of the history, <strong>the previous box center and size</strong>, and drops the template entirely.</p>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section id="method" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Method</p>
+      <h2>TFTrack regresses motion from the current frame alone</h2>
+      <p>Siamese trackers encode a template and a search region with twin backbones; motion-centric trackers segment and align two frames. TFTrack re-centers the current scan on the previous box and reads the offset off a single backbone pass.</p>
+    </div>
+
+    <div class="pds">
+      <article class="pd">
+        <h3>Siamese matching</h3>
+        <p class="eg">P2B, BAT, PTT and others</p>
+        <div class="flow">
+          <div class="row"><span class="chip in">Template</span><span class="chip in">Search</span></div>
+          <span class="dn"></span>
+          <span class="chip">Shared backbone ×2</span>
+          <span class="dn"></span>
+          <span class="chip">Feature matching</span>
+          <span class="dn"></span>
+          <span class="chip out">(x, y, z, θ)</span>
+        </div>
+        <footer><b>2 frames</b> · two backbone passes</footer>
+      </article>
+      <article class="pd">
+        <h3>Motion-centric</h3>
+        <p class="eg">M²Track, M²Track++</p>
+        <div class="flow">
+          <div class="row"><span class="chip in">P<sub>t−1</sub></span><span class="chip in">P<sub>t</sub></span></div>
+          <span class="dn"></span>
+          <span class="chip">Segmentation ×2</span>
+          <span class="dn"></span>
+          <span class="chip">Backbone</span>
+          <span class="dn"></span>
+          <span class="chip">Motion modeling</span>
+          <span class="dn"></span>
+          <span class="chip out">(Δx, Δy, Δz, Δθ)</span>
+        </div>
+        <footer><b>2 frames</b> · multi-stage pipeline</footer>
+      </article>
+      <article class="pd ours">
+        <h3>TFTrack (ours)</h3>
+        <p class="eg">Template-free and Siamese-free</p>
+        <div class="flow">
+          <div class="row"><span class="chip in">P<sub>t</sub> + previous box</span></div>
+          <span class="dn"></span>
+          <span class="chip hl">Backbone</span>
+          <span class="dn"></span>
+          <span class="chip hl">Box-conditioned encoding</span>
+          <span class="dn"></span>
+          <span class="chip out">(Δx, Δy, Δz, Δθ)</span>
+        </div>
+        <footer><b>1 frame</b> · one backbone pass</footer>
+      </article>
+    </div>
+
+    <figure class="fig">
+      <button class="zoom" type="button" data-zoom="assets/img/framework.webp" aria-label="Enlarge the TFTrack framework figure">
+        <img src="assets/img/framework.webp" width="2796" height="838" alt="TFTrack framework: a single-frame point cloud is re-centered on the previous box center, encoded by a voxel, point or pillar backbone, conditioned on the box size, and decoded by a motion head into the box offset.">
+      </button>
+      <figcaption><span>Single-frame input → target-centric transformation → voxel, point or pillar backbone → box-conditioned feature encoding (BCFE) → motion head predicting (Δx, Δy, Δz, Δθ), applied to B<sub>t−1</sub> as a rigid transform.</span>
+        <button class="enl" type="button" data-zoom="assets/img/framework.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>Enlarge</button></figcaption>
+    </figure>
+
+    <div class="parts">
+      <article class="part">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span>
+        <h3>Target-centric transformation</h3>
+        <p>Subtract the previous box center from every point, <i>P̂<sub>t</sub> = P<sub>t</sub> − c<sub>t−1</sub></i>. The history now lives in the coordinates, so the network never needs a template.</p>
+      </article>
+      <article class="part">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 9 4.5-9 4.5L3 7z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span>
+        <h3>One backbone, three views of <span class="rot" data-rotate="points|voxels|pillars" aria-hidden="true">points</span><span class="sr">points, voxels or pillars</span></h3>
+        <p>A single forward pass over a single frame. The same framework runs on points, voxels or pillars.</p>
+        <ul class="vars"><li><b>Point</b> · PTv3</li><li><b>Voxel</b> · VoxelNet</li><li><b>Pillar</b> · PillarNet</li></ul>
+      </article>
+      <article class="part">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+        <h3>Box-conditioned feature encoding</h3>
+        <p>An MLP embeds the box size (w, h, l) into every feature token. A light encoder and a two-layer head regress (Δx, Δy, Δz, Δθ), trained with an RLE loss.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Results</p>
+      <h2>Competitive accuracy at a fraction of the compute</h2>
+      <p>One-pass Success and Precision on nuScenes and KITTI, against template-based trackers that need two inputs per step.</p>
+    </div>
+
+    <div class="bento">
+      <article class="cell a spot">
+        <h3>All three variants top MBPTrack's mean Success on nuScenes</h3>
+        <p class="sub">Mean over 117,278 frames in five classes, frame-weighted.</p>
+        <div class="seg" role="group" aria-label="Metric">
+          <button type="button" id="m-s" data-m="s" aria-pressed="true">Success</button>
+          <button type="button" id="m-p" data-m="p" aria-pressed="false">Precision</button>
+        </div>
+        <div class="bars" id="b-nus"></div>
+        <div class="wins">
+          <div><span>Car, best of all trackers</span><b>64.59 / 72.41</b><span>TFTrack-Voxel</span></div>
+          <div><span>Truck, best of all trackers</span><b>67.98 / 70.30</b><span>TFTrack-Point</span></div>
+        </div>
+        <p class="note">Per-class pairs are Success / Precision. Two-frame trackers in gray.</p>
+      </article>
+      <article class="cell b spot">
+        <h3>Half the FLOPs of its two-frame twin, at on-par accuracy</h3>
+        <div class="bars" id="b-flops"></div>
+        <p class="note">Same voxel tracker with and without the template branch. nuScenes mean Success / Precision: 59.0 / 71.4 template-free vs 59.2 / 71.2 template-based.</p>
+      </article>
+      <article class="cell c spot">
+        <h3>TFTrack-Point is the fastest of the RTX 3090 trackers</h3>
+        <div class="bars" id="b-fps"></div>
+        <p class="note">Frames per second, RTX 3090 entries of the KITTI comparison. KITTI mean Success: TFTrack-Point 64.4, TFTrack-Voxel 64.0, TFTrack-Pillar 60.8.</p>
+      </article>
+      <article class="cell d spot">
+        <h3>Re-centering and box conditioning both pay off</h3>
+        <p class="sub">TFTrack-Voxel ablation, nuScenes mean Success.</p>
+        <div class="bars" id="b-abl"></div>
+        <p class="note">Re-centering alone adds 4.9 points; box conditioning adds 3.9 more on top of it.</p>
+      </article>
+      <article class="cell e spot">
+        <h3>Less drift late in a tracklet</h3>
+        <p class="sub">Success on the last 25% of each nuScenes Car tracklet.</p>
+        <div class="bars" id="b-late"></div>
+        <p class="note">TFTrack also has the best Precision in all four tracklet-level settings: overall, late 25%, sparse start and fast start.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section id="demo" class="band demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Qualitative results</p>
+      <h2>Boxes stay on target across five nuScenes classes</h2>
+      <p>Five frames over time for each class. TFTrack never sees a template point cloud, yet its three variants stay aligned with the ground truth.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Object class">
+      <button class="tab" type="button" role="tab" id="t-car" data-k="car" aria-selected="true" aria-controls="strip">Car</button>
+      <button class="tab" type="button" role="tab" id="t-ped" data-k="ped" aria-selected="false" aria-controls="strip" tabindex="-1">Pedestrian</button>
+      <button class="tab" type="button" role="tab" id="t-truck" data-k="truck" aria-selected="false" aria-controls="strip" tabindex="-1">Truck</button>
+      <button class="tab" type="button" role="tab" id="t-trailer" data-k="trailer" aria-selected="false" aria-controls="strip" tabindex="-1">Trailer</button>
+      <button class="tab" type="button" role="tab" id="t-bus" data-k="bus" aria-selected="false" aria-controls="strip" tabindex="-1">Bus</button>
+    </div>
+    <div class="strip" id="strip" role="tabpanel" aria-labelledby="t-car">
+      <figure><img src="assets/img/vis/car-1.webp" width="580" height="579" alt="Car, frame 1 of 5: predicted boxes overlaid on the LiDAR scan"></figure>
+      <figure><img src="assets/img/vis/car-2.webp" width="580" height="579" alt="Car, frame 2 of 5"></figure>
+      <figure><img src="assets/img/vis/car-3.webp" width="580" height="579" alt="Car, frame 3 of 5"></figure>
+      <figure><img src="assets/img/vis/car-4.webp" width="580" height="579" alt="Car, frame 4 of 5"></figure>
+      <figure><img src="assets/img/vis/car-5.webp" width="580" height="579" alt="Car, frame 5 of 5"></figure>
+    </div>
+    <p class="time">Time</p>
+    <ul class="legend">
+      <li><i style="--c:#92D050"></i>Ground truth</li>
+      <li><i style="--c:#FF0000"></i>TFTrack-Voxel</li>
+      <li><i style="--c:#5088D0"></i>TFTrack-Point</li>
+      <li><i style="--c:#FFFF00"></i>TFTrack-Pillar</li>
+      <li><i style="--c:#FF10F0"></i>M²Track</li>
+    </ul>
+    <div class="video" data-video hidden></div>
+  </div>
+</section>
+
+<!-- ================= CITE ================= -->
+<section id="cite" class="band">
+  <div class="wrap">
+    <div class="cite-head">
+      <div>
+        <p class="kicker">Citation</p>
+        <h2>Cite TFTrack</h2>
+        <p class="lead">If TFTrack is useful in your work, please cite the RA-L paper.</p>
+      </div>
+      <div class="cta">
+        <a class="btn dark" href="https://arxiv.org/abs/2609.07738" target="_blank" rel="noopener">Paper (arXiv)</a>
+        <a class="btn" data-link="code" href="#cite">Code <span class="soon-t" hidden>· soon</span></a>
+      </div>
+    </div>
+    <div class="code">
+      <header><span>BibTeX</span><button class="copy" id="copy" type="button">Copy</button></header>
+      <pre><code id="bib">@article{hu2026tftrack,
+  title   = {{TFTrack}: A Template-Free Framework for Efficient {3D} Point Cloud Tracking},
+  author  = {Hu, Zhaofeng and Zhou, Sifan and Nie, Jiahao and Zhao, Ziyu and Li, Weizi and Liang, Ci-Jyun},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>TFTrack · IEEE Robotics and Automation Letters, 2026</span>
+    <span>Replay LiDAR: <a href="https://www.nuscenes.org/" target="_blank" rel="noopener">nuScenes</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged figure">
+  <button class="x" type="button" data-close>Close</button>
+  <div class="sc"><img alt=""></div>
+</dialog>
+
+<script src="assets/js/lidar.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

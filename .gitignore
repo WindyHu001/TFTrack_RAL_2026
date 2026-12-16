@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.pth
+*.ckpt
+*.pkl
+*.npy
+*.npz
+work_dir/
+outputs/
+runs/
+wandb/
+.DS_Store
+camera_ready.pdf
+TFTrack_Camera_Ready.zip
+template.png
